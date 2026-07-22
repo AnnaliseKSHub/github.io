@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  ANNALISE K. SCHULMAN — profile / résumé page
+  ============================================================
+  Populated from your CV. To go live on GitHub Pages, upload these
+  files together to a repo named  yourusername.github.io :
+      index.html      (this file)
+      headshot.jpeg   (your photo)
+      cv.pdf          (optional — makes the "CV (PDF)" link work)
+  Note: I left date of birth, gender and nationality OFF this public
+  page on purpose (privacy / anti-bias). Add them back only if you want to.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Annalise K. Schulman — Molecular Biologist &amp; Geneticist</title>
+<meta name="description" content="Molecular biologist and geneticist in Barcelona. Wet-lab, NGS sequencing, and bioinformatics — bridging bench work and computational analysis." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #f7f8f7;
+    --surface: #ffffff;
+    --ink: #14211f;
+    --muted: #5c6b69;
+    --teal: #0e5c5a;
+    --teal-deep: #0a4645;
+    --teal-soft: rgba(14, 92, 90, 0.09);
+    --line: #e5eae9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 2.5rem);
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  /* ---------- sidebar / identity ---------- */
+  .identity { position: sticky; top: 2.5rem; }
+
+  .photo {
+    width: 100%;
+    aspect-ratio: 1 / 1.18;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px;
+    display: block;
+    box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(14, 92, 90, 0.45);
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--teal);
+    margin: 1.6rem 0 0.5rem;
+  }
+
+  .name {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.9rem;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .role { font-size: 0.98rem; color: var(--muted); margin-top: 0.35rem; }
+
+  .id-block { margin-top: 1.6rem; }
+
+  .id-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .links { display: flex; flex-direction: column; gap: 0.5rem; }
+  .links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    width: fit-content;
+    border-bottom: 1.5px solid var(--teal);
+    padding-bottom: 1px;
+    transition: color 0.15s ease;
+  }
+  .links a:hover { color: var(--teal); }
+  .links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+
+  .lang { font-size: 0.92rem; color: var(--muted); }
+  .lang li { list-style: none; margin-bottom: 0.25rem; }
+  .lang span { color: var(--ink); font-weight: 500; }
+
+  .focus { font-size: 0.9rem; color: var(--muted); }
+
+  /* ---------- main content ---------- */
+  .content { min-width: 0; }
+  section { margin-bottom: 2.8rem; }
+  section:last-child { margin-bottom: 0; }
+
+  .sec-head {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+  }
+  .sec-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .lede {
+    font-family: "Fraunces", serif;
+    font-weight: 400;
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    line-height: 1.42;
+    letter-spacing: -0.01em;
+  }
+  .lede b { color: var(--teal); font-weight: 500; }
+
+  /* experience */
+  .job { padding-left: 1.1rem; border-left: 2px solid var(--line); margin-bottom: 1.8rem; }
+  .job:last-child { margin-bottom: 0; }
+  .job-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.2rem 1rem; align-items: baseline; }
+  .job-title { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.15rem; }
+  .job-org { color: var(--teal); font-weight: 500; }
+  .job-meta { font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
+  .job ul { margin: 0.7rem 0 0; padding-left: 1.1rem; }
+  .job li { color: var(--muted); margin-bottom: 0.35rem; }
+
+  /* skills */
+  .skill-group { margin-bottom: 1.3rem; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-cat { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.6rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.79rem;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 0.3rem 0.65rem;
+    border-radius: 5px;
+  }
+
+  /* education */
+  .edu-title { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.1rem; }
+  .edu-meta { color: var(--teal); font-size: 0.85rem; font-family: "IBM Plex Mono", monospace; margin: 0.15rem 0 0.35rem; }
+  .edu-note { color: var(--muted); font-size: 0.93rem; }
+  .edu + .edu { margin-top: 1.4rem; }
+
+  footer {
+    margin-top: 3.2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  /* entrance */
+  .wrap > * { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .content { animation-delay: 0.08s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* responsive */
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: 1fr; gap: 2.2rem; }
+    .identity { position: static; }
+    .photo { max-width: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wrap > * { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="identity">
+      <img class="photo" src="headshot.jpeg" alt="Annalise K. Schulman" />
+
+      <p class="eyebrow">// Barcelona</p>
+      <h1 class="name">Annalise K.<br />Schulman</h1>
+      <p class="role">Molecular Biologist, Geneticist &amp; Science Communicator</p>
+
+      <div class="id-block">
+        <p class="id-label">Contact</p>
+        <div class="links">
+          <a href="mailto:AnnaliseKSchulman@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/annalise-schulman" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        </div>
+      </div>
+
+      <div class="id-block">
+        <p class="id-label">Languages</p>
+        <ul class="lang">
+          <li><span>English</span> — Native</li>
+          <li><span>Spanish</span> — Advanced (B2)</li>
+          <li><span>Catalan</span> — Beginner</li>
+        </ul>
+      </div>
+
+      <div class="id-block">
+        <p class="id-label">Focus</p>
+        <p class="focus">Molecular diagnostics · genomics · epigenetics · instructor</p>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="content">
+
+      <section>
+        <p class="sec-head">About</p>
+        <p class="lede">Molecular biologist with hands-on wet-lab and high-throughput experience — from cloning, ddPCR and Illumina/NGS sequencing to <b>bridging the bench with computational analysis in R, Python and Bash</b>. Alongside the bench, I've spent five+ years teaching and communicating science — designing and delivering courses in biology, genetics and chemistry for international audiences, and making complex work clear for non-specialists.</p>
+      </section>
+
+      <section>
+        <p class="sec-head">Experience</p>
+
+        <div class="job">
+          <div class="job-top">
+            <div class="job-title">Master's Researcher · <span class="job-org">Universitat Autònoma de Barcelona (UAB)</span></div>
+            <div class="job-meta">Dec 2023 – Jul 2024</div>
+          </div>
+          <ul>
+            <li>Performed whole-genome and RNA-seq (NGS) analyses, running and optimizing sequencing pipelines with FastQC and Bowtie2 on large genomic datasets.</li>
+            <li>Developed R and Bash scripts (DESeq2, Telescope) to integrate bioinformatic tools with molecular research, bridging wet-lab questions and computational analysis.</li>
+            <li>Kept detailed records and designed follow-up experiments within a multidisciplinary, multilingual team.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-top">
+            <div class="job-title">Science &amp; Public Speaking Teacher · <span class="job-org">Minds Academy (Online)</span></div>
+            <div class="job-meta">Oct 2021 – Present</div>
+          </div>
+          <ul>
+            <li>Design and deliver structured courses in biology, genetics, and chemistry for diverse international audiences.</li>
+            <li>Adapt communication for mixed-ability learners and manage multiple courses in parallel.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-top">
+            <div class="job-title">Laboratory Technician · <span class="job-org">Biodesix, Inc. (Boulder, CO, USA)</span></div>
+            <div class="job-meta">Sep 2020 – May 2021</div>
+          </div>
+          <ul>
+            <li>Conducted high-throughput ddPCR diagnostic testing of 3,000+ clinical samples per day, adapting workflows rapidly to large surges in volume and shifting priorities.</li>
+            <li>Maintained meticulous records and data systems linking samples to results, ensuring traceability, data integrity, and HIPAA compliance.</li>
+            <li>Applied strict quality-control and biosafety (BSL-2) standards; supported lung-cancer clinical trial data.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-top">
+            <div class="job-title">Undergraduate Research Assistant · <span class="job-org">Moore Laboratory of Zoology, Occidental College</span></div>
+            <div class="job-meta">Sep 2018 – May 2019</div>
+          </div>
+          <ul>
+            <li>Collected, extracted, stored, and indexed DNA samples for collaborative research; maintained complex cross-indexed digital databases and managed lab supply ordering.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <p class="sec-head">Skills</p>
+
+        <div class="skill-group">
+          <p class="skill-cat">Molecular biology &amp; cloning</p>
+          <div class="tags">
+            <span class="tag">Molecular &amp; plasmid cloning</span>
+            <span class="tag">Primer &amp; plasmid design</span>
+            <span class="tag">PCR / ddPCR</span>
+            <span class="tag">DNA extraction &amp; quantification</span>
+            <span class="tag">Bacterial transformation</span>
+            <span class="tag">Yeast (S. cerevisiae)</span>
+            <span class="tag">Cell culture</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <p class="skill-cat">High-throughput &amp; sequencing</p>
+          <div class="tags">
+            <span class="tag">Illumina sequencing</span>
+            <span class="tag">NGS (RNA-seq, WGS, long-read)</span>
+            <span class="tag">High-throughput screening</span>
+            <span class="tag">Variant calling</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <p class="skill-cat">Bioinformatics &amp; data</p>
+          <div class="tags">
+            <span class="tag">R</span>
+            <span class="tag">Python</span>
+            <span class="tag">Bash (Linux)</span>
+            <span class="tag">DESeq2</span>
+            <span class="tag">SAMtools</span>
+            <span class="tag">GATK</span>
+            <span class="tag">FastQC</span>
+            <span class="tag">Bowtie2</span>
+            <span class="tag">Galaxy</span>
+            <span class="tag">Geneious</span>
+            <span class="tag">BLAST</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <p class="skill-cat">Lab practice &amp; professional</p>
+          <div class="tags">
+            <span class="tag">Record-keeping &amp; documentation</span>
+            <span class="tag">Reproducibility &amp; traceability</span>
+            <span class="tag">Quality control</span>
+            <span class="tag">BSL-2 / biosafety</span>
+            <span class="tag">Multilingual collaboration</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="sec-head">Education</p>
+        <div class="edu">
+          <div class="edu-title">M.Sc. Advanced Genetics</div>
+          <div class="edu-meta">Universitat Autònoma de Barcelona (UAB) · Sep 2023 – Jul 2024</div>
+          <p class="edu-note">Thesis: bioinformatic analysis of transposable elements in the epigenetic expression of <i>Drosophila</i> hybrids.</p>
+        </div>
+        <div class="edu">
+          <div class="edu-title">B.A. Cellular &amp; Molecular Biology</div>
+          <div class="edu-meta">Occidental College, Los Angeles, USA · Jan 2016 – Jan 2020</div>
+          <p class="edu-note">Thesis: use of CRISPR-Cas9 to create a universally tolerated blood supply vs. stem-cell specialization.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="sec-head">Certifications</p>
+        <div class="tags">
+          <span class="tag">PPE &amp; BSL-2 Biohazard Handling</span>
+          <span class="tag">BLS &amp; EMR</span>
+          <span class="tag">FEMA Incident Response</span>
+          <span class="tag">TEFL</span>
+        </div>
+      </section>
+
+      <footer>Annalise K. Schulman · Barcelona · updated 2026</footer>
+
+    </main>
+  </div>
+</body>
+</html>
